@@ -133,6 +133,7 @@ Totals: 15 P2 sections, 16 static scrollies, 7 `.ccl` clinical-case blocks, 41 q
 - New tokens: `--violet`, `--slate`, `--p1` (green-slate) and `--p2` (plum), each with a dark-mode variant.
 - Theme is stored in `localStorage` (`hc-theme`) inside a try/catch.
 - On mobile (≤ 900 px) the `.dfig` stays pinned below the topbar (56 px), and the topbar buttons show only their icons.
+- **Heights use `--vh`, not `vh`.** Steps, the P1 `.stage`, the P2 `.dfig`, the parcial covers and the TAT plate images use `calc(var(--vh,1vh)*N)`. The `<script>` in `<head>` sets `--vh` to `innerHeight/100` and recomputes it only when the width changes (rotation). Reason: with steps sized in `vh`, the iPad browser bar showing or hiding changed the height of every step, and the page "jumped" several sections while scrolling. Measured in emulated Chrome at 820×1180 with −60 px of height: the last section moved 8101 px before, 0 px after (same at 1180×820). Do not add new `vh` to in-flow elements. Same fix as in `psico-y-salud`.
 
 ## 7. Verify
 
