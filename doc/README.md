@@ -140,7 +140,7 @@ Totals: 15 P2 sections, 16 static scrollies, 7 `.ccl` clinical-case blocks, 41 q
 From `herramientas-clinicas/`:
 
 ```bash
-python3 -I doc/tools/check.py                       # structure; only expected notice: '#${s.id}' (JS template)
+python3 -I doc/tools/check.py                       # structure; expected output: "OK: sin problemas" (links inside <script> are not checked)
 python3 -I doc/tools/figs_preview.py [dark]         # then screenshot each out/figs_N.html:
 for f in doc/tools/out/figs_*.html; do google-chrome --headless=new --disable-gpu --no-sandbox --hide-scrollbars --window-size=1360,2600 --screenshot="${f%.html}.png" "file://$PWD/$f"; done
 node doc/tools/cdp.mjs "file://$PWD/index.html" doc/tools/out/d 1400 900 "p2-wisc:3800" "p2-caso5:6000"
