@@ -66,8 +66,10 @@ ids = re.findall(r'\sid="([^"]+)"', src)
 dup = sorted({x for x in ids if ids.count(x) > 1})
 if dup:
     problems.append("ids duplicados: " + ", ".join(dup))
-for ref in sorted(set(re.findall(r'href="#([^"]+)"', src))):
-    if ref not in ids and "'" not in ref:
+# Los href armados en JS (p. ej. `href="#${s.id}"` en un template) no son enlaces del HTML: se ignoran los <script>.
+markup = re.sub(r"<script\b.*?</script>", "", src, flags=re.S | re.I)
+for ref in sorted(set(re.findall(r'href="#([^"]+)"', markup))):
+    if ref not in ids:
         problems.append("enlace roto: #" + ref)
 for img in sorted(set(re.findall(r'src="(img/[^"]+)"', src))):
     if not os.path.exists(os.path.join(ROOT, img)):
