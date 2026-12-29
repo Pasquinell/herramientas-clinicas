@@ -49,3 +49,7 @@ Quote markers:
 - ≈: faithful paraphrase, or a quote seen only in a secondary source.
 
 The WISC-V conversion tables, critical values and base rates belong to the manual. Wherever they appear, they are illustrative and labelled as such.
+
+## Index
+
+This guide is part of [Guías de Psicología Udelar](https://pasquinell.github.io/guias-psicologia/). The repo that indexes all the guides is [`guias-psicologia`](https://github.com/Pasquinell/guias-psicologia).
